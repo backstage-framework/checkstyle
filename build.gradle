@@ -13,7 +13,7 @@ group 'com.backstage'
 version appVersion
 
 dependencies {
-	implementation 'com.puppycrawl.tools:checkstyle:10.8.0'
+	compileOnly "com.puppycrawl.tools:checkstyle:$checkStyleVersion"
 }
 
 java {
@@ -51,15 +51,25 @@ publishing {
 
 			from components.java
 			artifact sourceJar
+			artifact javadocJar
+
+			pom {
+				licenses {
+					license {
+						name = "The Apache License, Version 2.0"
+						url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+					}
+				}
+			}
 		}
 	}
 
 	repositories {
 		maven {
-			url backstageNexusUrl
+			url = backstageNexusUrl
 			credentials(HttpHeaderCredentials) {
 				name = "Deploy-Token"
-				value = backstageNexusToken
+				value = backstageNexusDeployToken
 			}
 			authentication {
 				header(HttpHeaderAuthentication)
@@ -69,6 +79,6 @@ publishing {
 }
 
 wrapper {
-	gradleVersion = '8.10'
+	gradleVersion = '8.14.2'
 	distributionType = Wrapper.DistributionType.BIN
 }
