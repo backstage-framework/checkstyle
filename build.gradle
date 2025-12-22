@@ -13,7 +13,7 @@ group 'com.backstage'
 version appVersion
 
 dependencies {
-	compileOnly "com.puppycrawl.tools:checkstyle:$checkStyleVersion"
+	implementation "com.puppycrawl.tools:checkstyle:$checkStyleVersion"
 }
 
 java {
