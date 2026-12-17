@@ -9,8 +9,8 @@ repositories {
 apply plugin: "java"
 apply plugin: "maven-publish"
 
-group 'com.backstage'
-version appVersion
+group = 'com.backstage'
+version = appVersion
 
 dependencies {
 	implementation "com.puppycrawl.tools:checkstyle:$checkStyleVersion"
@@ -79,6 +79,6 @@ publishing {
 }
 
 wrapper {
-	gradleVersion = '8.14.2'
+	gradleVersion = '9.9.4'
 	distributionType = Wrapper.DistributionType.BIN
 }
